@@ -100,11 +100,7 @@ public class PCChestMimicPet extends PCTameablePetWithInventory implements GeoAn
       this.targetSelector.addGoal(3, new HurtByTargetGoal(this, new Class[0]).setAlertOthers(new Class[0]));
       this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
       this.targetSelector.addGoal(8, new ResetUniversalAngerTargetGoal(this, true));
-      this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Player.class, 10, true, false, this::isAngryAt));
-   }
-
-   public EntityGetter level() {
-      return null;
+      this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, this::isAngryAt));
    }
 
    @Override
@@ -251,7 +247,7 @@ public class PCChestMimicPet extends PCTameablePetWithInventory implements GeoAn
 
    public void aiStep() {
       super.aiStep();
-      if (!this.level().isClientSide) {
+      if (!this.level().isClientSide()) {
          this.updatePersistentAnger((ServerLevel)this.level(), true);
       }
    }
@@ -351,7 +347,7 @@ public class PCChestMimicPet extends PCTameablePetWithInventory implements GeoAn
    public boolean doHurtTarget(Entity target) {
       boolean bl = target.hurt(this.damageSources().mobAttack(this), (int)this.getAttributeValue(Attributes.ATTACK_DAMAGE));
       if (bl) {
-         this.playSound(PCSounds.MIMIC_BITE, this.getSoundVolume(), 1.5F + this.getPitchOffset(0.2F));
+         this.playSound(PCSounds.MIMIC_BITE.get(), this.getSoundVolume(), 1.5F + this.getPitchOffset(0.2F));
          this.doEnchantDamageEffects(this, target);
          if (target instanceof LivingEntity living) {
             this.alertNearbyMimics(living);
@@ -384,7 +380,7 @@ public class PCChestMimicPet extends PCTameablePetWithInventory implements GeoAn
       }
 
       Entity attacker = source.getEntity();
-      if (!this.level().isClientSide && source.is(DamageTypes.DROWN) && !this.isOrderedToSit() && this.getOwner() != null) {
+      if (!this.level().isClientSide() && source.is(DamageTypes.DROWN) && !this.isOrderedToSit() && this.getOwner() != null) {
          LivingEntity owner = this.getOwner();
          double offsetX = this.random.nextIntBetweenInclusive(-2, 2);
          double offsetZ = this.random.nextIntBetweenInclusive(-2, 2);
@@ -392,7 +388,7 @@ public class PCChestMimicPet extends PCTameablePetWithInventory implements GeoAn
          this.getNavigation().stop();
       }
 
-      if (!this.level().isClientSide) {
+      if (!this.level().isClientSide()) {
          if (!this.isOrderedToSit()) {
             this.setMimicState(2);
          }

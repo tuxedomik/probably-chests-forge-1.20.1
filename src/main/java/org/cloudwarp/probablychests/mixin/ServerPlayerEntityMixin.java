@@ -59,7 +59,7 @@ public abstract class ServerPlayerEntityMixin extends Player implements PlayerEn
       return this.petMimicList.size();
    }
 
-   @Inject(at = @At("TAIL"), method = "method_5652")
+   @Inject(at = @At("TAIL"), method = "addAdditionalSaveData")
    public void writeCustomDataToNbt(CompoundTag nbt, CallbackInfo ci) {
       ListTag listnbt = new ListTag();
 
@@ -72,7 +72,7 @@ public abstract class ServerPlayerEntityMixin extends Player implements PlayerEn
       nbt.put("pet_mimics", listnbt);
    }
 
-   @Inject(at = @At("TAIL"), method = "method_5749")
+   @Inject(at = @At("TAIL"), method = "readAdditionalSaveData")
    public void readCustomDataFromNbt(CompoundTag nbt, CallbackInfo ci) {
       ListTag listnbt = nbt.getList("pet_mimics", 10);
 

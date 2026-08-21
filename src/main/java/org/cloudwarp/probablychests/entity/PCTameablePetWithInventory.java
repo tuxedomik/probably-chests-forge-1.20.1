@@ -2,9 +2,6 @@ package org.cloudwarp.probablychests.entity;
 
 import java.util.EnumSet;
 import java.util.UUID;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -215,7 +212,7 @@ public abstract class PCTameablePetWithInventory extends TamableAnimal implement
 
             return InteractionResult.SUCCESS;
          }
-      } else if (itemStack.is(PCItems.MIMIC_CORE)) {
+      } else if (itemStack.is(PCItems.MIMIC_CORE.get())) {
          if (!player.getAbilities().instabuild) {
             itemStack.shrink(1);
          }
@@ -241,7 +238,7 @@ public abstract class PCTameablePetWithInventory extends TamableAnimal implement
 
    public void bite(LivingEntity target) {
       if (this.isAlive() && target.hurt(this.damageSources().mobAttack(this), this.biteDamageAmount)) {
-         this.playSound(PCSounds.MIMIC_BITE, this.getSoundVolume(), 1.5F + this.getPitchOffset(0.2F));
+         this.playSound(PCSounds.MIMIC_BITE.get(), this.getSoundVolume(), 1.5F + this.getPitchOffset(0.2F));
          this.doEnchantDamageEffects(this, target);
       }
    }
@@ -294,24 +291,23 @@ public abstract class PCTameablePetWithInventory extends TamableAnimal implement
    }
 
    public void openGui(Player player) {
-      if (player.level() != null && !this.level().isClientSide()) {
+      if (player.level() != null && !this.level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
          if (this.viewerCount == 0) {
             this.openAnimationTimer = 12;
             this.setIsOpenState(true);
             this.playSound(this.getOpenSound(), this.getSoundVolume(), 0.8F + this.getPitchOffset(0.1F));
-            this.playSound(PCSounds.CLOSE_2, this.getSoundVolume(), 1.5F + this.getPitchOffset(0.1F));
+            this.playSound(PCSounds.CLOSE_2.get(), this.getSoundVolume(), 1.5F + this.getPitchOffset(0.1F));
          }
 
          this.viewerCount++;
-         int syncId = player.openMenu(new PCTameablePetWithInventory.MimicScreenHandlerFactory()).getAsInt();
-         FriendlyByteBuf buf = PacketByteBufs.create();
-         buf.writeInt(this.inventory.getContainerSize());
-         buf.writeVarInt(this.getId());
-         buf.writeByte(syncId);
-
-         for (ServerPlayer p : PlayerLookup.tracking(this)) {
-            ServerPlayNetworking.send(p, PCEventHandler.MIMIC_INVENTORY_PACKET_ID, buf);
-         }
+         net.minecraftforge.network.NetworkHooks.openScreen(
+            serverPlayer,
+            new PCTameablePetWithInventory.MimicScreenHandlerFactory(),
+            buf -> {
+               buf.writeInt(this.inventory.getContainerSize());
+               buf.writeVarInt(this.getId());
+            }
+         );
       }
    }
 
@@ -322,7 +318,7 @@ public abstract class PCTameablePetWithInventory extends TamableAnimal implement
             this.closeAnimationTimer = 12;
             this.setIsOpenState(false);
             this.playSound(this.getCloseSound(), this.getSoundVolume(), 0.8F + this.getPitchOffset(0.1F));
-            this.playSound(PCSounds.CLOSE_2, this.getSoundVolume(), 1.0F + this.getPitchOffset(0.1F));
+            this.playSound(PCSounds.CLOSE_2.get(), this.getSoundVolume(), 1.0F + this.getPitchOffset(0.1F));
          }
 
          if (this.viewerCount < 0) {

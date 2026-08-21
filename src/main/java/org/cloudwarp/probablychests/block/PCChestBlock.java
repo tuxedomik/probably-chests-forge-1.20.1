@@ -142,19 +142,19 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
    public boolean unlockBlock(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
       PCBaseChestBlockEntity chest = PCMimicCreationUtils.getChestBlockFromWorld(world, pos);
       if (ProbablyChests.loadedConfig.chestSettings.enableLockedChestOwners && chest.owner != null && !player.getUUID().equals(chest.owner)) {
-         PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.APPLY_LOCK2, 1.0F);
+         PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.APPLY_LOCK2.get(), 1.0F);
          return false;
       }
 
       NonNullList<ItemStack> locks = NonNullList.create();
       ItemStack itemStack = player.getItemInHand(hand);
-      if (chest.hasGoldLock && itemStack.is(PCItems.GOLD_KEY)) {
+      if (chest.hasGoldLock && itemStack.is(PCItems.GOLD_KEY.get())) {
          chest.isLocked = false;
-         PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK, 1.3F);
+         PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK.get(), 1.3F);
          if (chest.isNatural && !chest.hasBeenInteractedWith) {
             if (!player.getAbilities().instabuild) {
                itemStack.shrink(1);
-               locks.add(new ItemStack(PCItems.GOLD_LOCK));
+               locks.add(new ItemStack(PCItems.GOLD_LOCK.get()));
                Containers.dropContents(world, pos, locks);
             }
 
@@ -162,13 +162,13 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
          }
 
          return true;
-      } else if (chest.hasVoidLock && itemStack.is(PCItems.VOID_KEY)) {
+      } else if (chest.hasVoidLock && itemStack.is(PCItems.VOID_KEY.get())) {
          chest.isLocked = false;
-         PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK, 1.3F);
+         PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK.get(), 1.3F);
          if (chest.isNatural && !chest.hasBeenInteractedWith) {
             if (!player.getAbilities().instabuild) {
                itemStack.shrink(1);
-               locks.add(new ItemStack(PCItems.VOID_LOCK));
+               locks.add(new ItemStack(PCItems.VOID_LOCK.get()));
                Containers.dropContents(world, pos, locks);
             }
 
@@ -176,13 +176,13 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
          }
 
          return true;
-      } else if (chest.hasIronLock && itemStack.is(PCItems.IRON_KEY)) {
+      } else if (chest.hasIronLock && itemStack.is(PCItems.IRON_KEY.get())) {
          chest.isLocked = false;
-         PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK, 1.3F);
+         PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK.get(), 1.3F);
          if (chest.isNatural && !chest.hasBeenInteractedWith) {
             if (!player.getAbilities().instabuild) {
                itemStack.shrink(1);
-               locks.add(new ItemStack(PCItems.IRON_LOCK));
+               locks.add(new ItemStack(PCItems.IRON_LOCK.get()));
                Containers.dropContents(world, pos, locks);
             }
 
@@ -191,7 +191,7 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
 
          return true;
       } else {
-         PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.APPLY_LOCK2, 1.0F);
+         PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.APPLY_LOCK2.get(), 1.0F);
          return false;
       }
    }
@@ -202,17 +202,17 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
          return false;
       } else {
          ItemStack itemStack = player.getItemInHand(hand);
-         if (chest.hasGoldLock && itemStack.is(PCItems.GOLD_KEY)) {
+         if (chest.hasGoldLock && itemStack.is(PCItems.GOLD_KEY.get())) {
             chest.isLocked = true;
-            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK, 0.6F);
+            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK.get(), 0.6F);
             return true;
-         } else if (chest.hasVoidLock && itemStack.is(PCItems.VOID_KEY)) {
+         } else if (chest.hasVoidLock && itemStack.is(PCItems.VOID_KEY.get())) {
             chest.isLocked = true;
-            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK, 0.6F);
+            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK.get(), 0.6F);
             return true;
-         } else if (chest.hasIronLock && itemStack.is(PCItems.IRON_KEY)) {
+         } else if (chest.hasIronLock && itemStack.is(PCItems.IRON_KEY.get())) {
             chest.isLocked = true;
-            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK, 0.6F);
+            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.LOCK_UNLOCK.get(), 0.6F);
             return true;
          } else {
             return false;
@@ -228,7 +228,7 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
       PCBaseChestBlockEntity chest = PCMimicCreationUtils.getChestBlockFromWorld(world, pos);
       ItemStack itemStack = player.getItemInHand(hand);
       if (!chest.hasGoldLock && !chest.hasVoidLock && !chest.hasIronLock) {
-         if (itemStack.is(PCItems.GOLD_LOCK) && chest.type().equals(PCChestTypes.GOLD)) {
+         if (itemStack.is(PCItems.GOLD_LOCK.get()) && chest.type().equals(PCChestTypes.GOLD)) {
             chest.isLocked = true;
             chest.hasGoldLock = true;
             chest.owner = player.getUUID();
@@ -236,11 +236,11 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
                itemStack.shrink(1);
             }
 
-            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.APPLY_LOCK1, 0.6F);
+            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.APPLY_LOCK1.get(), 0.6F);
             return true;
          }
 
-         if (itemStack.is(PCItems.VOID_LOCK) && chest.type().equals(PCChestTypes.SHADOW)) {
+         if (itemStack.is(PCItems.VOID_LOCK.get()) && chest.type().equals(PCChestTypes.SHADOW)) {
             chest.isLocked = true;
             chest.hasVoidLock = true;
             chest.owner = player.getUUID();
@@ -248,11 +248,11 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
                itemStack.shrink(1);
             }
 
-            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.APPLY_LOCK1, 0.6F);
+            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.APPLY_LOCK1.get(), 0.6F);
             return true;
          }
 
-         if (itemStack.is(PCItems.IRON_LOCK)) {
+         if (itemStack.is(PCItems.IRON_LOCK.get())) {
             chest.isLocked = true;
             chest.hasIronLock = true;
             chest.owner = player.getUUID();
@@ -260,7 +260,7 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
                itemStack.shrink(1);
             }
 
-            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.APPLY_LOCK1, 0.6F);
+            PCBaseChestBlockEntity.playSound(world, pos, state, PCSounds.APPLY_LOCK1.get(), 0.6F);
             return true;
          }
       }
@@ -303,7 +303,7 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
          }
 
          if (chest != null) {
-            if (itemStack.is(PCItems.PET_MIMIC_KEY)
+            if (itemStack.is(PCItems.PET_MIMIC_KEY.get())
                && config.mimicSettings.allowPetMimics
                && !player.isShiftKeyDown()
                && PCMimicCreationUtils.tryMakePetMimic(level, pos, state, player, this.type)) {
@@ -314,7 +314,7 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
                return InteractionResult.CONSUME;
             }
 
-            if (itemStack.is(PCItems.MIMIC_KEY)
+            if (itemStack.is(PCItems.MIMIC_KEY.get())
                && !player.isShiftKeyDown()
                && !PCMimicCreationUtils.isSecretMimic(chest, level, pos, this.type)
                && level.getDifficulty() != Difficulty.PEACEFUL) {
@@ -373,11 +373,11 @@ public class PCChestBlock extends AbstractChestBlock<PCBaseChestBlockEntity> imp
 
             NonNullList<ItemStack> locks = NonNullList.create();
             if (chest.hasVoidLock) {
-               locks.add(new ItemStack(PCItems.VOID_LOCK));
+               locks.add(new ItemStack(PCItems.VOID_LOCK.get()));
             } else if (chest.hasGoldLock) {
-               locks.add(new ItemStack(PCItems.GOLD_LOCK));
+               locks.add(new ItemStack(PCItems.GOLD_LOCK.get()));
             } else if (chest.hasIronLock) {
-               locks.add(new ItemStack(PCItems.IRON_LOCK));
+               locks.add(new ItemStack(PCItems.IRON_LOCK.get()));
             }
 
             if (!locks.isEmpty()) {

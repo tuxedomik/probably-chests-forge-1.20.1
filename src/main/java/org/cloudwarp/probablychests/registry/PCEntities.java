@@ -1,174 +1,178 @@
 package org.cloudwarp.probablychests.registry;
 
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacements.Type;
-import net.minecraft.world.level.levelgen.Heightmap.Types;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import org.cloudwarp.probablychests.ProbablyChests;
 import org.cloudwarp.probablychests.entity.PCChestMimic;
 import org.cloudwarp.probablychests.entity.PCChestMimicPet;
 
 public class PCEntities {
-   public static final EntityType<PCChestMimic> NORMAL_CHEST_MIMIC = (EntityType<PCChestMimic>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "normal_chest_mimic"),
-      FabricEntityTypeBuilder.createMob()
-         .entityFactory(PCChestMimic::new)
-         .spawnGroup(MobCategory.MONSTER)
-         .spawnRestriction(Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn)
-         .dimensions(EntityDimensions.fixed(0.9F, 0.9F))
-         .build()
-   );
-   public static final EntityType<PCChestMimic> LUSH_CHEST_MIMIC = (EntityType<PCChestMimic>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "lush_chest_mimic"),
-      FabricEntityTypeBuilder.createMob()
-         .entityFactory(PCChestMimic::new)
-         .spawnGroup(MobCategory.MONSTER)
-         .spawnRestriction(Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn)
-         .dimensions(EntityDimensions.fixed(0.9F, 0.9F))
-         .build()
-   );
-   public static final EntityType<PCChestMimic> AZURE_CHEST_MIMIC = (EntityType<PCChestMimic>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "azure_chest_mimic"),
-      FabricEntityTypeBuilder.createMob()
-         .entityFactory(PCChestMimic::new)
-         .spawnGroup(MobCategory.MONSTER)
-         .spawnRestriction(Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn)
-         .dimensions(EntityDimensions.fixed(0.9F, 0.9F))
-         .build()
-   );
-   public static final EntityType<PCChestMimic> STONE_CHEST_MIMIC = (EntityType<PCChestMimic>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "stone_chest_mimic"),
-      FabricEntityTypeBuilder.createMob()
-         .entityFactory(PCChestMimic::new)
-         .spawnGroup(MobCategory.MONSTER)
-         .spawnRestriction(Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn)
-         .spawnRestriction(Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn)
-         .dimensions(EntityDimensions.fixed(0.9F, 0.9F))
-         .build()
-   );
-   public static final EntityType<PCChestMimic> GOLD_CHEST_MIMIC = (EntityType<PCChestMimic>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "gold_chest_mimic"),
-      FabricEntityTypeBuilder.createMob()
-         .entityFactory(PCChestMimic::new)
-         .spawnGroup(MobCategory.MONSTER)
-         .spawnRestriction(Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn)
-         .dimensions(EntityDimensions.fixed(0.9F, 0.9F))
-         .build()
-   );
-   public static final EntityType<PCChestMimic> NETHER_CHEST_MIMIC = (EntityType<PCChestMimic>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "nether_chest_mimic"),
-      FabricEntityTypeBuilder.createMob()
-         .entityFactory(PCChestMimic::new)
-         .spawnGroup(MobCategory.MONSTER)
-         .spawnRestriction(Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn)
-         .dimensions(EntityDimensions.fixed(0.9F, 0.9F))
-         .build()
-   );
-   public static final EntityType<PCChestMimic> SHADOW_CHEST_MIMIC = (EntityType<PCChestMimic>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "shadow_chest_mimic"),
-      FabricEntityTypeBuilder.createMob()
-         .entityFactory(PCChestMimic::new)
-         .spawnGroup(MobCategory.MONSTER)
-         .spawnRestriction(Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn)
-         .dimensions(EntityDimensions.fixed(0.9F, 0.9F))
-         .build()
-   );
-   public static final EntityType<PCChestMimic> ICE_CHEST_MIMIC = (EntityType<PCChestMimic>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "ice_chest_mimic"),
-      FabricEntityTypeBuilder.createMob()
-         .entityFactory(PCChestMimic::new)
-         .spawnGroup(MobCategory.MONSTER)
-         .spawnRestriction(Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn)
-         .dimensions(EntityDimensions.fixed(0.9F, 0.9F))
-         .build()
-   );
-   public static final EntityType<PCChestMimic> CORAL_CHEST_MIMIC = (EntityType<PCChestMimic>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "coral_chest_mimic"),
-      FabricEntityTypeBuilder.createMob()
-         .entityFactory(PCChestMimic::new)
-         .spawnGroup(MobCategory.MONSTER)
-         .spawnRestriction(Type.ON_GROUND, Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn)
-         .dimensions(EntityDimensions.fixed(0.9F, 0.9F))
-         .build()
-   );
-   public static final EntityType<PCChestMimicPet> NORMAL_CHEST_MIMIC_PET = (EntityType<PCChestMimicPet>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "normal_chest_mimic_pet"),
-      FabricEntityTypeBuilder.create(MobCategory.CREATURE, PCChestMimicPet::new).dimensions(EntityDimensions.fixed(0.9F, 0.9F)).build()
-   );
-   public static final EntityType<PCChestMimicPet> LUSH_CHEST_MIMIC_PET = (EntityType<PCChestMimicPet>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "lush_chest_mimic_pet"),
-      FabricEntityTypeBuilder.create(MobCategory.CREATURE, PCChestMimicPet::new).dimensions(EntityDimensions.fixed(0.9F, 0.9F)).build()
-   );
-   public static final EntityType<PCChestMimicPet> AZURE_CHEST_MIMIC_PET = (EntityType<PCChestMimicPet>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "azure_chest_mimic_pet"),
-      FabricEntityTypeBuilder.create(MobCategory.CREATURE, PCChestMimicPet::new).dimensions(EntityDimensions.fixed(0.9F, 0.9F)).build()
-   );
-   public static final EntityType<PCChestMimicPet> STONE_CHEST_MIMIC_PET = (EntityType<PCChestMimicPet>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "stone_chest_mimic_pet"),
-      FabricEntityTypeBuilder.create(MobCategory.CREATURE, PCChestMimicPet::new).dimensions(EntityDimensions.fixed(0.9F, 0.9F)).build()
-   );
-   public static final EntityType<PCChestMimicPet> GOLD_CHEST_MIMIC_PET = (EntityType<PCChestMimicPet>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "gold_chest_mimic_pet"),
-      FabricEntityTypeBuilder.create(MobCategory.CREATURE, PCChestMimicPet::new).dimensions(EntityDimensions.fixed(0.9F, 0.9F)).build()
-   );
-   public static final EntityType<PCChestMimicPet> NETHER_CHEST_MIMIC_PET = (EntityType<PCChestMimicPet>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "nether_chest_mimic_pet"),
-      FabricEntityTypeBuilder.create(MobCategory.CREATURE, PCChestMimicPet::new).dimensions(EntityDimensions.fixed(0.9F, 0.9F)).build()
-   );
-   public static final EntityType<PCChestMimicPet> SHADOW_CHEST_MIMIC_PET = (EntityType<PCChestMimicPet>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "shadow_chest_mimic_pet"),
-      FabricEntityTypeBuilder.create(MobCategory.CREATURE, PCChestMimicPet::new).dimensions(EntityDimensions.fixed(0.9F, 0.9F)).build()
-   );
-   public static final EntityType<PCChestMimicPet> ICE_CHEST_MIMIC_PET = (EntityType<PCChestMimicPet>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "ice_chest_mimic_pet"),
-      FabricEntityTypeBuilder.create(MobCategory.CREATURE, PCChestMimicPet::new).dimensions(EntityDimensions.fixed(0.9F, 0.9F)).build()
-   );
-   public static final EntityType<PCChestMimicPet> CORAL_CHEST_MIMIC_PET = (EntityType<PCChestMimicPet>)Registry.register(
-      BuiltInRegistries.ENTITY_TYPE,
-      new ResourceLocation("probablychests", "coral_chest_mimic_pet"),
-      FabricEntityTypeBuilder.create(MobCategory.CREATURE, PCChestMimicPet::new).dimensions(EntityDimensions.fixed(0.9F, 0.9F)).build()
+   public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ProbablyChests.MOD_ID);
+
+   public static final RegistryObject<EntityType<PCChestMimic>> NORMAL_CHEST_MIMIC = ENTITY_TYPES.register(
+      "normal_chest_mimic",
+      () -> EntityType.Builder.of(PCChestMimic::new, MobCategory.MONSTER)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:normal_chest_mimic")
    );
 
-   public static void init() {
-      FabricDefaultAttributeRegistry.register(NORMAL_CHEST_MIMIC, PCChestMimic.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(LUSH_CHEST_MIMIC, PCChestMimic.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(AZURE_CHEST_MIMIC, PCChestMimic.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(STONE_CHEST_MIMIC, PCChestMimic.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(GOLD_CHEST_MIMIC, PCChestMimic.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(NETHER_CHEST_MIMIC, PCChestMimic.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(SHADOW_CHEST_MIMIC, PCChestMimic.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(ICE_CHEST_MIMIC, PCChestMimic.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(CORAL_CHEST_MIMIC, PCChestMimic.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(NORMAL_CHEST_MIMIC_PET, PCChestMimicPet.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(LUSH_CHEST_MIMIC_PET, PCChestMimicPet.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(AZURE_CHEST_MIMIC_PET, PCChestMimicPet.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(STONE_CHEST_MIMIC_PET, PCChestMimicPet.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(GOLD_CHEST_MIMIC_PET, PCChestMimicPet.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(NETHER_CHEST_MIMIC_PET, PCChestMimicPet.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(SHADOW_CHEST_MIMIC_PET, PCChestMimicPet.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(ICE_CHEST_MIMIC_PET, PCChestMimicPet.createMobAttributes());
-      FabricDefaultAttributeRegistry.register(CORAL_CHEST_MIMIC_PET, PCChestMimicPet.createMobAttributes());
+   public static final RegistryObject<EntityType<PCChestMimic>> LUSH_CHEST_MIMIC = ENTITY_TYPES.register(
+      "lush_chest_mimic",
+      () -> EntityType.Builder.of(PCChestMimic::new, MobCategory.MONSTER)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:lush_chest_mimic")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimic>> AZURE_CHEST_MIMIC = ENTITY_TYPES.register(
+      "azure_chest_mimic",
+      () -> EntityType.Builder.of(PCChestMimic::new, MobCategory.MONSTER)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:azure_chest_mimic")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimic>> STONE_CHEST_MIMIC = ENTITY_TYPES.register(
+      "stone_chest_mimic",
+      () -> EntityType.Builder.of(PCChestMimic::new, MobCategory.MONSTER)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:stone_chest_mimic")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimic>> GOLD_CHEST_MIMIC = ENTITY_TYPES.register(
+      "gold_chest_mimic",
+      () -> EntityType.Builder.of(PCChestMimic::new, MobCategory.MONSTER)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:gold_chest_mimic")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimic>> NETHER_CHEST_MIMIC = ENTITY_TYPES.register(
+      "nether_chest_mimic",
+      () -> EntityType.Builder.of(PCChestMimic::new, MobCategory.MONSTER)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:nether_chest_mimic")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimic>> SHADOW_CHEST_MIMIC = ENTITY_TYPES.register(
+      "shadow_chest_mimic",
+      () -> EntityType.Builder.of(PCChestMimic::new, MobCategory.MONSTER)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:shadow_chest_mimic")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimic>> ICE_CHEST_MIMIC = ENTITY_TYPES.register(
+      "ice_chest_mimic",
+      () -> EntityType.Builder.of(PCChestMimic::new, MobCategory.MONSTER)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:ice_chest_mimic")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimic>> CORAL_CHEST_MIMIC = ENTITY_TYPES.register(
+      "coral_chest_mimic",
+      () -> EntityType.Builder.of(PCChestMimic::new, MobCategory.MONSTER)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:coral_chest_mimic")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimicPet>> NORMAL_CHEST_MIMIC_PET = ENTITY_TYPES.register(
+      "normal_chest_mimic_pet",
+      () -> EntityType.Builder.of(PCChestMimicPet::new, MobCategory.CREATURE)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:normal_chest_mimic_pet")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimicPet>> LUSH_CHEST_MIMIC_PET = ENTITY_TYPES.register(
+      "lush_chest_mimic_pet",
+      () -> EntityType.Builder.of(PCChestMimicPet::new, MobCategory.CREATURE)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:lush_chest_mimic_pet")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimicPet>> AZURE_CHEST_MIMIC_PET = ENTITY_TYPES.register(
+      "azure_chest_mimic_pet",
+      () -> EntityType.Builder.of(PCChestMimicPet::new, MobCategory.CREATURE)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:azure_chest_mimic_pet")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimicPet>> STONE_CHEST_MIMIC_PET = ENTITY_TYPES.register(
+      "stone_chest_mimic_pet",
+      () -> EntityType.Builder.of(PCChestMimicPet::new, MobCategory.CREATURE)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:stone_chest_mimic_pet")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimicPet>> GOLD_CHEST_MIMIC_PET = ENTITY_TYPES.register(
+      "gold_chest_mimic_pet",
+      () -> EntityType.Builder.of(PCChestMimicPet::new, MobCategory.CREATURE)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:gold_chest_mimic_pet")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimicPet>> NETHER_CHEST_MIMIC_PET = ENTITY_TYPES.register(
+      "nether_chest_mimic_pet",
+      () -> EntityType.Builder.of(PCChestMimicPet::new, MobCategory.CREATURE)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:nether_chest_mimic_pet")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimicPet>> SHADOW_CHEST_MIMIC_PET = ENTITY_TYPES.register(
+      "shadow_chest_mimic_pet",
+      () -> EntityType.Builder.of(PCChestMimicPet::new, MobCategory.CREATURE)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:shadow_chest_mimic_pet")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimicPet>> ICE_CHEST_MIMIC_PET = ENTITY_TYPES.register(
+      "ice_chest_mimic_pet",
+      () -> EntityType.Builder.of(PCChestMimicPet::new, MobCategory.CREATURE)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:ice_chest_mimic_pet")
+   );
+
+   public static final RegistryObject<EntityType<PCChestMimicPet>> CORAL_CHEST_MIMIC_PET = ENTITY_TYPES.register(
+      "coral_chest_mimic_pet",
+      () -> EntityType.Builder.of(PCChestMimicPet::new, MobCategory.CREATURE)
+         .sized(0.9F, 0.9F)
+         .build("probablychests:coral_chest_mimic_pet")
+   );
+
+   public static void registerAttributes(EntityAttributeCreationEvent event) {
+      event.put(NORMAL_CHEST_MIMIC.get(), PCChestMimic.createMobAttributes().build());
+      event.put(LUSH_CHEST_MIMIC.get(), PCChestMimic.createMobAttributes().build());
+      event.put(AZURE_CHEST_MIMIC.get(), PCChestMimic.createMobAttributes().build());
+      event.put(STONE_CHEST_MIMIC.get(), PCChestMimic.createMobAttributes().build());
+      event.put(GOLD_CHEST_MIMIC.get(), PCChestMimic.createMobAttributes().build());
+      event.put(NETHER_CHEST_MIMIC.get(), PCChestMimic.createMobAttributes().build());
+      event.put(SHADOW_CHEST_MIMIC.get(), PCChestMimic.createMobAttributes().build());
+      event.put(ICE_CHEST_MIMIC.get(), PCChestMimic.createMobAttributes().build());
+      event.put(CORAL_CHEST_MIMIC.get(), PCChestMimic.createMobAttributes().build());
+
+      event.put(NORMAL_CHEST_MIMIC_PET.get(), PCChestMimicPet.createMobAttributes().build());
+      event.put(LUSH_CHEST_MIMIC_PET.get(), PCChestMimicPet.createMobAttributes().build());
+      event.put(AZURE_CHEST_MIMIC_PET.get(), PCChestMimicPet.createMobAttributes().build());
+      event.put(STONE_CHEST_MIMIC_PET.get(), PCChestMimicPet.createMobAttributes().build());
+      event.put(GOLD_CHEST_MIMIC_PET.get(), PCChestMimicPet.createMobAttributes().build());
+      event.put(NETHER_CHEST_MIMIC_PET.get(), PCChestMimicPet.createMobAttributes().build());
+      event.put(SHADOW_CHEST_MIMIC_PET.get(), PCChestMimicPet.createMobAttributes().build());
+      event.put(ICE_CHEST_MIMIC_PET.get(), PCChestMimicPet.createMobAttributes().build());
+      event.put(CORAL_CHEST_MIMIC_PET.get(), PCChestMimicPet.createMobAttributes().build());
+   }
+
+   public static void registerSpawnPlacements(SpawnPlacementRegisterEvent event) {
+      event.register(NORMAL_CHEST_MIMIC.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+      event.register(LUSH_CHEST_MIMIC.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+      event.register(AZURE_CHEST_MIMIC.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+      event.register(STONE_CHEST_MIMIC.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+      event.register(GOLD_CHEST_MIMIC.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+      event.register(NETHER_CHEST_MIMIC.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+      event.register(SHADOW_CHEST_MIMIC.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+      event.register(ICE_CHEST_MIMIC.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+      event.register(CORAL_CHEST_MIMIC.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, PCChestMimic::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
    }
 }

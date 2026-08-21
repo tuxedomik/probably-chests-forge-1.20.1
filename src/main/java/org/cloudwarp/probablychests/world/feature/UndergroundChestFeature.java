@@ -2,10 +2,9 @@ package org.cloudwarp.probablychests.world.feature;
 
 import com.mojang.serialization.Codec;
 import java.util.Optional;
-import net.fabricmc.fabric.api.tag.convention.v1.ConventionalBiomeTags;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -18,6 +17,8 @@ import net.minecraft.world.level.levelgen.Column.Range;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraftforge.common.Tags;
+import net.minecraftforge.fml.loading.FMLLoader;
 import org.cloudwarp.probablychests.block.entity.PCBaseChestBlockEntity;
 import org.cloudwarp.probablychests.registry.PCBlocks;
 import org.cloudwarp.probablychests.registry.PCProperties;
@@ -32,7 +33,7 @@ public class UndergroundChestFeature extends Feature<NoneFeatureConfiguration> {
       RandomSource random = context.random();
       WorldGenLevel structureWorldAccess = context.level();
       BlockPos pos = context.origin().above();
-      NoneFeatureConfiguration config = (NoneFeatureConfiguration)context.config();
+      NoneFeatureConfiguration config = context.config();
       BlockState blockToBePlaced = null;
       boolean isWater = structureWorldAccess.getBlockState(pos).is(Blocks.WATER);
       boolean isNether = structureWorldAccess.dimensionType().ultraWarm();
@@ -47,10 +48,10 @@ public class UndergroundChestFeature extends Feature<NoneFeatureConfiguration> {
             return false;
          }
 
-         if (!structureWorldAccess.getBiome(pos).is(ConventionalBiomeTags.ICY) && !structureWorldAccess.getBiome(pos).is(ConventionalBiomeTags.SNOWY)) {
-            blockToBePlaced = PCBlocks.CORAL_CHEST.defaultBlockState();
+         if (!structureWorldAccess.getBiome(pos).is(Tags.Biomes.IS_SNOWY) && !structureWorldAccess.getBiome(pos).is(Tags.Biomes.IS_COLD_OVERWORLD)) {
+            blockToBePlaced = PCBlocks.CORAL_CHEST.get().defaultBlockState();
          } else {
-            blockToBePlaced = PCBlocks.ICE_CHEST.defaultBlockState();
+            blockToBePlaced = PCBlocks.ICE_CHEST.get().defaultBlockState();
          }
       } else {
          Optional<Column> optional = Column.scan(structureWorldAccess, pos, 64, UndergroundChestFeature::canGenerate, UndergroundChestFeature::canReplace);
@@ -68,33 +69,33 @@ public class UndergroundChestFeature extends Feature<NoneFeatureConfiguration> {
          }
 
          if (isNether) {
-            blockToBePlaced = PCBlocks.NETHER_CHEST.defaultBlockState();
+            blockToBePlaced = PCBlocks.NETHER_CHEST.get().defaultBlockState();
          }
 
          BlockPos biomeCheckPos = pos.relative(Direction.UP, 5);
          if (random.nextFloat() < 0.85F) {
             if (structureWorldAccess.getBiome(biomeCheckPos).is(Biomes.LUSH_CAVES)) {
-               blockToBePlaced = PCBlocks.LUSH_CHEST.defaultBlockState();
+               blockToBePlaced = PCBlocks.LUSH_CHEST.get().defaultBlockState();
             } else if (structureWorldAccess.getBiome(biomeCheckPos).is(Biomes.DRIPSTONE_CAVES)) {
-               blockToBePlaced = PCBlocks.AZURE_CHEST.defaultBlockState();
+               blockToBePlaced = PCBlocks.AZURE_CHEST.get().defaultBlockState();
             }
          }
 
          if (blockToBePlaced == null) {
             if (pos.getY() <= 0) {
                if (random.nextFloat() < 0.25F) {
-                  blockToBePlaced = PCBlocks.GOLD_CHEST.defaultBlockState();
+                  blockToBePlaced = PCBlocks.GOLD_CHEST.get().defaultBlockState();
                   hasGoldLock = true;
                } else {
-                  blockToBePlaced = PCBlocks.STONE_CHEST.defaultBlockState();
+                  blockToBePlaced = PCBlocks.STONE_CHEST.get().defaultBlockState();
                }
-            } else if (structureWorldAccess.getBiome(biomeCheckPos).is(ConventionalBiomeTags.SNOWY)
-               || structureWorldAccess.getBiome(biomeCheckPos).is(ConventionalBiomeTags.ICY)) {
-               blockToBePlaced = PCBlocks.ICE_CHEST.defaultBlockState();
+            } else if (structureWorldAccess.getBiome(biomeCheckPos).is(Tags.Biomes.IS_SNOWY)
+               || structureWorldAccess.getBiome(biomeCheckPos).is(Tags.Biomes.IS_COLD_OVERWORLD)) {
+               blockToBePlaced = PCBlocks.ICE_CHEST.get().defaultBlockState();
             } else if (random.nextFloat() < 0.25F) {
-               blockToBePlaced = PCBlocks.LUSH_CHEST.defaultBlockState();
+               blockToBePlaced = PCBlocks.LUSH_CHEST.get().defaultBlockState();
             } else {
-               blockToBePlaced = PCBlocks.NORMAL_CHEST.defaultBlockState();
+               blockToBePlaced = PCBlocks.NORMAL_CHEST.get().defaultBlockState();
             }
          }
       }
@@ -103,7 +104,7 @@ public class UndergroundChestFeature extends Feature<NoneFeatureConfiguration> {
          lockedState = PCLockedState.LOCKED;
       }
 
-      if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+      if (!FMLLoader.isProduction()) {
          BlockPos debugPos = pos;
 
          for (int i = 0; i < 40; i++) {

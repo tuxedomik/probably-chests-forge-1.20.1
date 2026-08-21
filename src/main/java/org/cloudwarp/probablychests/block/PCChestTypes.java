@@ -1,12 +1,12 @@
 package org.cloudwarp.probablychests.block;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
@@ -44,15 +44,15 @@ public enum PCChestTypes {
 
    public EntityType<PCChestMimic> getMimicType() {
       return switch (this) {
-         case LUSH -> PCEntities.LUSH_CHEST_MIMIC;
-         case NORMAL -> PCEntities.NORMAL_CHEST_MIMIC;
-         case AZURE -> PCEntities.AZURE_CHEST_MIMIC;
-         case STONE -> PCEntities.STONE_CHEST_MIMIC;
-         case GOLD -> PCEntities.GOLD_CHEST_MIMIC;
-         case NETHER -> PCEntities.NETHER_CHEST_MIMIC;
-         case SHADOW -> PCEntities.SHADOW_CHEST_MIMIC;
-         case ICE -> PCEntities.ICE_CHEST_MIMIC;
-         case CORAL -> PCEntities.CORAL_CHEST_MIMIC;
+         case LUSH -> PCEntities.LUSH_CHEST_MIMIC.get();
+         case NORMAL -> PCEntities.NORMAL_CHEST_MIMIC.get();
+         case AZURE -> PCEntities.AZURE_CHEST_MIMIC.get();
+         case STONE -> PCEntities.STONE_CHEST_MIMIC.get();
+         case GOLD -> PCEntities.GOLD_CHEST_MIMIC.get();
+         case NETHER -> PCEntities.NETHER_CHEST_MIMIC.get();
+         case SHADOW -> PCEntities.SHADOW_CHEST_MIMIC.get();
+         case ICE -> PCEntities.ICE_CHEST_MIMIC.get();
+         case CORAL -> PCEntities.CORAL_CHEST_MIMIC.get();
       };
    }
 
@@ -76,15 +76,15 @@ public enum PCChestTypes {
 
    public BlockEntityType<? extends PCBaseChestBlockEntity> getBlockEntityType() {
       return switch (this) {
-         case LUSH -> PCBlockEntities.LUSH_CHEST_BLOCK_ENTITY;
-         case NORMAL -> PCBlockEntities.NORMAL_CHEST_BLOCK_ENTITY;
-         case AZURE -> PCBlockEntities.AZURE_CHEST_BLOCK_ENTITY;
-         case STONE -> PCBlockEntities.STONE_CHEST_BLOCK_ENTITY;
-         case GOLD -> PCBlockEntities.GOLD_CHEST_BLOCK_ENTITY;
-         case NETHER -> PCBlockEntities.NETHER_CHEST_BLOCK_ENTITY;
-         case SHADOW -> PCBlockEntities.SHADOW_CHEST_BLOCK_ENTITY;
-         case ICE -> PCBlockEntities.ICE_CHEST_BLOCK_ENTITY;
-         case CORAL -> PCBlockEntities.CORAL_CHEST_BLOCK_ENTITY;
+         case LUSH -> PCBlockEntities.LUSH_CHEST_BLOCK_ENTITY.get();
+         case NORMAL -> PCBlockEntities.NORMAL_CHEST_BLOCK_ENTITY.get();
+         case AZURE -> PCBlockEntities.AZURE_CHEST_BLOCK_ENTITY.get();
+         case STONE -> PCBlockEntities.STONE_CHEST_BLOCK_ENTITY.get();
+         case GOLD -> PCBlockEntities.GOLD_CHEST_BLOCK_ENTITY.get();
+         case NETHER -> PCBlockEntities.NETHER_CHEST_BLOCK_ENTITY.get();
+         case SHADOW -> PCBlockEntities.SHADOW_CHEST_BLOCK_ENTITY.get();
+         case ICE -> PCBlockEntities.ICE_CHEST_BLOCK_ENTITY.get();
+         case CORAL -> PCBlockEntities.CORAL_CHEST_BLOCK_ENTITY.get();
       };
    }
 
@@ -93,41 +93,41 @@ public enum PCChestTypes {
    }
 
    public MenuType<PCChestScreenHandler> getScreenHandlerType() {
-      return PCScreenHandlerType.PC_CHEST;
+      return PCScreenHandlerType.PC_CHEST.get();
    }
 
    public Properties setting() {
       return switch (this) {
-         case LUSH, NORMAL -> FabricBlockSettings.create().mapColor(MapColor.WOOD).strength(2.0F, 3600000.0F).sounds(SoundType.WOOD);
-         case AZURE, STONE -> FabricBlockSettings.create().mapColor(MapColor.STONE).strength(2.0F, 3600000.0F).sounds(SoundType.STONE);
-         case GOLD, SHADOW -> FabricBlockSettings.create().mapColor(MapColor.GOLD).strength(2.0F, 3600000.0F).sounds(SoundType.METAL);
-         case NETHER -> FabricBlockSettings.create().mapColor(MapColor.NETHER).strength(2.0F, 3600000.0F).sounds(SoundType.STONE).luminance(state -> 9);
-         case ICE -> FabricBlockSettings.create()
+         case LUSH, NORMAL -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0F, 3600000.0F).sound(SoundType.WOOD);
+         case AZURE, STONE -> BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 3600000.0F).sound(SoundType.STONE);
+         case GOLD, SHADOW -> BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(2.0F, 3600000.0F).sound(SoundType.METAL);
+         case NETHER -> BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).strength(2.0F, 3600000.0F).sound(SoundType.STONE).lightLevel(state -> 9);
+         case ICE -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_LIGHT_BLUE)
             .strength(2.0F, 3600000.0F)
-            .sounds(SoundType.GLASS)
-            .luminance(state -> 7)
-            .slipperiness(0.98F);
-         case CORAL -> FabricBlockSettings.create()
+            .sound(SoundType.GLASS)
+            .lightLevel(state -> 7)
+            .friction(0.98F);
+         case CORAL -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.WOOD)
             .strength(2.0F, 3600000.0F)
-            .sounds(SoundType.CORAL_BLOCK)
-            .luminance(state -> PCChestBlock.isDry(state) ? 0 : 12)
-            .slipperiness(0.99F);
+            .sound(SoundType.CORAL_BLOCK)
+            .lightLevel(state -> PCChestBlock.isDry(state) ? 0 : 12)
+            .friction(0.99F);
       };
    }
 
    public EntityType<? extends PCTameablePetWithInventory> getPetMimicType() {
       return switch (this) {
-         case LUSH -> PCEntities.LUSH_CHEST_MIMIC_PET;
-         case NORMAL -> PCEntities.NORMAL_CHEST_MIMIC_PET;
-         case AZURE -> PCEntities.AZURE_CHEST_MIMIC_PET;
-         case STONE -> PCEntities.STONE_CHEST_MIMIC_PET;
-         case GOLD -> PCEntities.GOLD_CHEST_MIMIC_PET;
-         case NETHER -> PCEntities.NETHER_CHEST_MIMIC_PET;
-         case SHADOW -> PCEntities.SHADOW_CHEST_MIMIC_PET;
-         case ICE -> PCEntities.ICE_CHEST_MIMIC_PET;
-         case CORAL -> PCEntities.CORAL_CHEST_MIMIC_PET;
+         case LUSH -> PCEntities.LUSH_CHEST_MIMIC_PET.get();
+         case NORMAL -> PCEntities.NORMAL_CHEST_MIMIC_PET.get();
+         case AZURE -> PCEntities.AZURE_CHEST_MIMIC_PET.get();
+         case STONE -> PCEntities.STONE_CHEST_MIMIC_PET.get();
+         case GOLD -> PCEntities.GOLD_CHEST_MIMIC_PET.get();
+         case NETHER -> PCEntities.NETHER_CHEST_MIMIC_PET.get();
+         case SHADOW -> PCEntities.SHADOW_CHEST_MIMIC_PET.get();
+         case ICE -> PCEntities.ICE_CHEST_MIMIC_PET.get();
+         case CORAL -> PCEntities.CORAL_CHEST_MIMIC_PET.get();
       };
    }
 }

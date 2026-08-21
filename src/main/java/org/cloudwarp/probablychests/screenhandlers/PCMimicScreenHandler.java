@@ -1,5 +1,6 @@
 package org.cloudwarp.probablychests.screenhandlers;
 
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -19,15 +20,27 @@ public class PCMimicScreenHandler extends AbstractContainerMenu {
    private PCTameablePetWithInventory entity;
 
    public PCMimicScreenHandler(int syncId, Inventory playerInventory) {
-      this(PCScreenHandlerType.PC_CHEST_MIMIC, syncId, playerInventory, new SimpleContainer(36));
+      this(PCScreenHandlerType.PC_CHEST_MIMIC.get(), syncId, playerInventory, new SimpleContainer(36));
    }
 
    public PCMimicScreenHandler(int syncId, Inventory playerInventory, Container inventory) {
-      this(PCScreenHandlerType.PC_CHEST_MIMIC, syncId, playerInventory, inventory);
+      this(PCScreenHandlerType.PC_CHEST_MIMIC.get(), syncId, playerInventory, inventory);
    }
 
    public static PCMimicScreenHandler createScreenHandler(int syncId, Inventory playerInventory, Container inventory) {
-      return new PCMimicScreenHandler(PCScreenHandlerType.PC_CHEST_MIMIC, syncId, playerInventory, inventory);
+      return new PCMimicScreenHandler(PCScreenHandlerType.PC_CHEST_MIMIC.get(), syncId, playerInventory, inventory);
+   }
+
+   public static PCMimicScreenHandler createScreenHandler(int syncId, Inventory playerInventory, FriendlyByteBuf extraData) {
+      PCMimicScreenHandler handler = new PCMimicScreenHandler(syncId, playerInventory);
+      if (extraData != null) {
+         int size = extraData.readInt();
+         int id = extraData.readVarInt();
+         if (playerInventory.player.level().getEntity(id) instanceof PCTameablePetWithInventory pet) {
+            handler.setMimicEntity(pet);
+         }
+      }
+      return handler;
    }
 
    public PCMimicScreenHandler(MenuType<?> type, int syncId, Inventory playerInventory, Container inventory) {
@@ -83,6 +96,9 @@ public class PCMimicScreenHandler extends AbstractContainerMenu {
    }
 
    public boolean stillValid(Player player) {
+      if (this.entity == null) {
+         return this.inventory.stillValid(player);
+      }
       if (this.entity.getIsMimicLocked() && player != this.entity.getOwner()) {
          this.entity.bite(player);
          return false;

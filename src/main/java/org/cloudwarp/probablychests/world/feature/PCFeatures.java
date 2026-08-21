@@ -27,11 +27,11 @@ import org.cloudwarp.probablychests.registry.PCFeatureRegistry;
 import org.cloudwarp.probablychests.utils.PCConfig;
 
 public class PCFeatures {
-   private static final Feature<NoneFeatureConfiguration> UNDERGROUND_CHEST_FEATURE = PCFeatureRegistry.UNDERGROUND_CHEST;
-   private static final Feature<PCPotFeatureConfig> NORMAL_POT_FEATURE = PCFeatureRegistry.NORMAL_POT;
-   private static final Feature<PCPotFeatureConfig> LUSH_POT_FEATURE = PCFeatureRegistry.LUSH_POT;
-   private static final Feature<PCPotFeatureConfig> ROCKY_POT_FEATURE = PCFeatureRegistry.ROCKY_POT;
-   private static final Feature<PCPotFeatureConfig> NETHER_POT_FEATURE = PCFeatureRegistry.NETHER_POT;
+   private static final Feature<NoneFeatureConfiguration> UNDERGROUND_CHEST_FEATURE = PCFeatureRegistry.UNDERGROUND_CHEST.get();
+   private static final Feature<PCPotFeatureConfig> NORMAL_POT_FEATURE = PCFeatureRegistry.NORMAL_POT.get();
+   private static final Feature<PCPotFeatureConfig> LUSH_POT_FEATURE = PCFeatureRegistry.LUSH_POT.get();
+   private static final Feature<PCPotFeatureConfig> ROCKY_POT_FEATURE = PCFeatureRegistry.ROCKY_POT.get();
+   private static final Feature<PCPotFeatureConfig> NETHER_POT_FEATURE = PCFeatureRegistry.NETHER_POT.get();
    public static final ResourceKey<ConfiguredFeature<?, ?>> SURFACE_CHEST_KEY = configuredKey("surface_chest");
    public static final ResourceKey<ConfiguredFeature<?, ?>> UNDERGROUND_CHEST_KEY = configuredKey("underground_chest");
    public static final ResourceKey<ConfiguredFeature<?, ?>> NETHER_CHEST_KEY = configuredKey("nether_chest");

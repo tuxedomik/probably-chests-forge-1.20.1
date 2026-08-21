@@ -1,80 +1,76 @@
 package org.cloudwarp.probablychests;
 
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.ConfigHolder;
-import me.shedaniel.autoconfig.serializer.Toml4jConfigSerializer;
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.cloudwarp.probablychests.registry.PCBlockEntities;
-import org.cloudwarp.probablychests.registry.PCBlocks;
-import org.cloudwarp.probablychests.registry.PCEntities;
-import org.cloudwarp.probablychests.registry.PCEntitySpawns;
-import org.cloudwarp.probablychests.registry.PCFeatureRegistry;
-import org.cloudwarp.probablychests.registry.PCItems;
-import org.cloudwarp.probablychests.registry.PCLootTables;
-import org.cloudwarp.probablychests.registry.PCScreenHandlerType;
-import org.cloudwarp.probablychests.registry.PCSounds;
-import org.cloudwarp.probablychests.registry.PCStatistics;
+import org.cloudwarp.probablychests.client.ProbablyChestsClient;
+import org.cloudwarp.probablychests.network.PCNetwork;
+import org.cloudwarp.probablychests.registry.*;
 import org.cloudwarp.probablychests.utils.MimicDifficulty;
 import org.cloudwarp.probablychests.utils.PCConfig;
-import org.cloudwarp.probablychests.utils.PCEventHandler;
 import org.cloudwarp.probablychests.world.feature.PCPlacementModifierType;
-import org.cloudwarp.probablychests.world.gen.PCWorldGen;
 import software.bernie.geckolib.GeckoLib;
 
-public class ProbablyChests implements ModInitializer {
+@Mod(ProbablyChests.MOD_ID)
+public class ProbablyChests {
    public static final Logger LOGGER = LogManager.getLogger();
    public static final String MOD_ID = "probablychests";
-   public static final ResourceKey<CreativeModeTab> PROBABLY_CHESTS_GROUP = ResourceKey.create(
-      BuiltInRegistries.CREATIVE_MODE_TAB.key(), new ResourceLocation("probablychests", "probablychests")
-   );
-   public static ConfigHolder<PCConfig> configHolder;
-   public static PCConfig loadedConfig;
+   public static PCConfig loadedConfig = new PCConfig();
 
    public static ResourceLocation id(String path) {
-      return new ResourceLocation("probablychests", path);
+      return new ResourceLocation(MOD_ID, path);
    }
 
-   public void onInitialize() {
+   public ProbablyChests() {
       LOGGER.info("[Probably-Chests] is initializing.");
-      AutoConfig.register(PCConfig.class, Toml4jConfigSerializer::new);
-      configHolder = AutoConfig.getConfigHolder(PCConfig.class);
-      loadedConfig = getConfig();
-      PCEventHandler.registerEvents();
-      GeckoLib.initialize();
-      PCSounds.init();
-      PCStatistics.init();
+      IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
+      ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, PCConfig.SPEC);
+      modEventBus.addListener(PCConfig::onConfigLoad);
+
+      PCBlocks.BLOCKS.register(modEventBus);
+      PCBlocks.ITEMS.register(modEventBus);
+      PCItems.ITEMS.register(modEventBus);
+      PCEntities.ENTITY_TYPES.register(modEventBus);
+      PCBlockEntities.BLOCK_ENTITY_TYPES.register(modEventBus);
+      PCSounds.SOUND_EVENTS.register(modEventBus);
+      PCScreenHandlerType.MENUS.register(modEventBus);
+      PCPlacementModifierType.PLACEMENT_MODIFIERS.register(modEventBus);
+      PCFeatureRegistry.FEATURES.register(modEventBus);
+      PCCreativeTabs.CREATIVE_MODE_TABS.register(modEventBus);
+
+      modEventBus.addListener(this::commonSetup);
+      modEventBus.addListener(PCEntities::registerAttributes);
+      modEventBus.addListener(PCEntities::registerSpawnPlacements);
+      modEventBus.addListener(ProbablyChestsClient::registerRenderers);
+      modEventBus.addListener(ProbablyChestsClient::clientSetup);
+
+      MinecraftForge.EVENT_BUS.register(this);
+
       PCLootTables.init();
-      PCBlockEntities.init();
-      PCBlocks.init();
-      PCEntities.init();
-      PCItems.init();
-      PCPlacementModifierType.init();
-      PCFeatureRegistry.init();
-      PCEntitySpawns.init();
-      PCScreenHandlerType.registerScreenHandlers();
-      PCWorldGen.generatePCWorldGen();
-      Registry.register(
-         BuiltInRegistries.CREATIVE_MODE_TAB,
-         PROBABLY_CHESTS_GROUP,
-         FabricItemGroup.builder().icon(() -> new ItemStack(PCBlocks.NORMAL_CHEST)).title(Component.literal("Probably Chests")).build()
-      );
+      GeckoLib.initialize();
+
       LOGGER.info("[Probably-Chests] has successfully been initialized.");
       LOGGER.info("[Probably-Chests] if you have any issues or questions feel free to join my Discord: https://discord.gg/fvcFxTg6sB");
    }
 
+   private void commonSetup(final FMLCommonSetupEvent event) {
+      event.enqueueWork(() -> {
+         PCNetwork.register();
+         PCStatistics.register();
+      });
+   }
+
    public static PCConfig getConfig() {
-      return (PCConfig)configHolder.getConfig();
+      return loadedConfig;
    }
 
    public static CompoundTag configToNBT() {

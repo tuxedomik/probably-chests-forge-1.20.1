@@ -11,7 +11,7 @@ public class PCStatistics {
    public static final ResourceLocation MIMIC_ENCOUNTERS = ProbablyChests.id("mimic_encounters");
    public static final ResourceLocation ABANDONED_MIMICS = ProbablyChests.id("abandoned_mimics");
 
-   public static void init() {
+   public static void register() {
       Registry.register(BuiltInRegistries.CUSTOM_STAT, "mimic_encounters", MIMIC_ENCOUNTERS);
       Stats.CUSTOM.get(MIMIC_ENCOUNTERS, StatFormatter.DEFAULT);
       Registry.register(BuiltInRegistries.CUSTOM_STAT, "abandoned_mimics", ABANDONED_MIMICS);

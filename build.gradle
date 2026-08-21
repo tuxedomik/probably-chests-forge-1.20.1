@@ -61,12 +61,11 @@ legacyForge {
 }
 
 dependencies {
-    implementation "software.bernie.geckolib:geckolib-forge-1.20.1:${geckolib_version}"
+    modImplementation "software.bernie.geckolib:geckolib-forge-1.20.1:${geckolib_version}"
 
     compileOnly "io.github.llamalad7:mixinextras-common:${mixin_extras_version}"
     annotationProcessor "io.github.llamalad7:mixinextras-common:${mixin_extras_version}"
     implementation "io.github.llamalad7:mixinextras-forge:${mixin_extras_version}"
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 tasks.named('processResources', ProcessResources) {

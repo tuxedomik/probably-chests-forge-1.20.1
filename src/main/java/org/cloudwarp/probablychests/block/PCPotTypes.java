@@ -1,8 +1,8 @@
 package org.cloudwarp.probablychests.block;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
 
@@ -20,14 +20,19 @@ public enum PCPotTypes {
 
    public Properties setting() {
       return switch (this) {
-         case LUSH, NORMAL -> FabricBlockSettings.create()
+         case LUSH, NORMAL -> BlockBehaviour.Properties.of()
             .mapColor(MapColor.NONE)
             .strength(1.0F, 1.0F)
-            .sounds(SoundType.BONE_BLOCK)
-            .breakInstantly()
-            .nonOpaque();
-         case ROCKY, NETHER -> FabricBlockSettings.create().mapColor(MapColor.NONE).strength(1.0F, 1.0F).sounds(SoundType.BASALT).breakInstantly().nonOpaque();
-         default -> FabricBlockSettings.create().mapColor(MapColor.WOOD);
+            .sound(SoundType.BONE_BLOCK)
+            .instabreak()
+            .noOcclusion();
+         case ROCKY, NETHER -> BlockBehaviour.Properties.of()
+            .mapColor(MapColor.NONE)
+            .strength(1.0F, 1.0F)
+            .sound(SoundType.BASALT)
+            .instabreak()
+            .noOcclusion();
+         default -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD);
       };
    }
 }

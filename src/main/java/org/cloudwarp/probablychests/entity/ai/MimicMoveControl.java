@@ -2,7 +2,6 @@ package org.cloudwarp.probablychests.entity.ai;
 
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.control.MoveControl.Operation;
 import org.cloudwarp.probablychests.entity.PCTameablePetWithInventory;
 
 public class MimicMoveControl extends MoveControl {

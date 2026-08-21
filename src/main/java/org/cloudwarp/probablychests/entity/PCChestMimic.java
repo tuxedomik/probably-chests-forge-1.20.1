@@ -85,9 +85,9 @@ public class PCChestMimic extends PCTameablePetWithInventory implements GeoAnima
       this.goalSelector.addGoal(1, new PCTameablePetWithInventory.SwimmingGoal(this));
       this.targetSelector.addGoal(3, new HurtByTargetGoal(this, new Class[0]).setAlertOthers(new Class[0]));
       this.targetSelector
-         .addGoal(1, new NearestAttackableTargetGoal(this, Player.class, 10, true, false, livingEntity -> Math.abs(livingEntity.getY() - this.getY()) <= 4.0));
+         .addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, livingEntity -> livingEntity != null && Math.abs(livingEntity.getY() - this.getY()) <= 4.0));
       this.targetSelector
-         .addGoal(1, new NearestAttackableTargetGoal(this, Villager.class, 10, true, false, livingEntity -> Math.abs(livingEntity.getY() - this.getY()) <= 4.0));
+         .addGoal(1, new NearestAttackableTargetGoal<>(this, Villager.class, 10, true, false, livingEntity -> livingEntity != null && Math.abs(livingEntity.getY() - this.getY()) <= 4.0));
    }
 
    private <E extends GeoAnimatable> PlayState chestMovement(AnimationState<E> state) {
@@ -191,7 +191,7 @@ public class PCChestMimic extends PCTameablePetWithInventory implements GeoAnima
    public boolean doHurtTarget(Entity target) {
       boolean bl = target.hurt(this.damageSources().mobAttack(this), (int)this.getAttributeValue(Attributes.ATTACK_DAMAGE));
       if (bl) {
-         this.playSound(PCSounds.MIMIC_BITE, this.getSoundVolume(), 1.5F + this.getPitchOffset(0.2F));
+         this.playSound(PCSounds.MIMIC_BITE.get(), this.getSoundVolume(), 1.5F + this.getPitchOffset(0.2F));
          this.doEnchantDamageEffects(this, target);
       }
 
@@ -308,9 +308,5 @@ public class PCChestMimic extends PCTameablePetWithInventory implements GeoAnima
       EntityType<PCChestMimic> pcChestMimicEntityType, ServerLevelAccessor serverWorldAccess, MobSpawnType spawnReason, BlockPos blockPos, RandomSource random
    ) {
       return isSpawnDark(serverWorldAccess, blockPos, random);
-   }
-
-   public EntityGetter level() {
-      return null;
    }
 }

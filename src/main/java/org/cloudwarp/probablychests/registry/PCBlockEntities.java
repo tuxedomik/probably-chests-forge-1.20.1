@@ -1,14 +1,10 @@
 package org.cloudwarp.probablychests.registry;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import org.cloudwarp.probablychests.ProbablyChests;
 import org.cloudwarp.probablychests.block.entity.AzureChestBlockEntity;
 import org.cloudwarp.probablychests.block.entity.CoralChestBlockEntity;
 import org.cloudwarp.probablychests.block.entity.GoldChestBlockEntity;
@@ -20,42 +16,33 @@ import org.cloudwarp.probablychests.block.entity.ShadowChestBlockEntity;
 import org.cloudwarp.probablychests.block.entity.StoneChestBlockEntity;
 
 public class PCBlockEntities {
-   private static final Map<BlockEntityType<?>, ResourceLocation> BLOCK_ENTITY_TYPES = new LinkedHashMap<>();
-   public static final BlockEntityType<LushChestBlockEntity> LUSH_CHEST_BLOCK_ENTITY = register(
-      "lush_chest_block_entity", FabricBlockEntityTypeBuilder.create(LushChestBlockEntity::new, new Block[]{PCBlocks.LUSH_CHEST}).build(null)
-   );
-   public static final BlockEntityType<NormalChestBlockEntity> NORMAL_CHEST_BLOCK_ENTITY = register(
-      "normal_chest_block_entity", FabricBlockEntityTypeBuilder.create(NormalChestBlockEntity::new, new Block[]{PCBlocks.NORMAL_CHEST}).build(null)
-   );
-   public static final BlockEntityType<AzureChestBlockEntity> AZURE_CHEST_BLOCK_ENTITY = register(
-      "azure_chest_block_entity", FabricBlockEntityTypeBuilder.create(AzureChestBlockEntity::new, new Block[]{PCBlocks.AZURE_CHEST}).build(null)
-   );
-   public static final BlockEntityType<StoneChestBlockEntity> STONE_CHEST_BLOCK_ENTITY = register(
-      "stone_chest_block_entity", FabricBlockEntityTypeBuilder.create(StoneChestBlockEntity::new, new Block[]{PCBlocks.STONE_CHEST}).build(null)
-   );
-   public static final BlockEntityType<GoldChestBlockEntity> GOLD_CHEST_BLOCK_ENTITY = register(
-      "gold_chest_block_entity", FabricBlockEntityTypeBuilder.create(GoldChestBlockEntity::new, new Block[]{PCBlocks.GOLD_CHEST}).build(null)
-   );
-   public static final BlockEntityType<NetherChestBlockEntity> NETHER_CHEST_BLOCK_ENTITY = register(
-      "nether_chest_block_entity", FabricBlockEntityTypeBuilder.create(NetherChestBlockEntity::new, new Block[]{PCBlocks.NETHER_CHEST}).build(null)
-   );
-   public static final BlockEntityType<ShadowChestBlockEntity> SHADOW_CHEST_BLOCK_ENTITY = register(
-      "shadow_chest_block_entity", FabricBlockEntityTypeBuilder.create(ShadowChestBlockEntity::new, new Block[]{PCBlocks.SHADOW_CHEST}).build(null)
-   );
-   public static final BlockEntityType<IceChestBlockEntity> ICE_CHEST_BLOCK_ENTITY = register(
-      "ice_chest_block_entity", FabricBlockEntityTypeBuilder.create(IceChestBlockEntity::new, new Block[]{PCBlocks.ICE_CHEST}).build(null)
-   );
-   public static final BlockEntityType<CoralChestBlockEntity> CORAL_CHEST_BLOCK_ENTITY = register(
-      "coral_chest_block_entity", FabricBlockEntityTypeBuilder.create(CoralChestBlockEntity::new, new Block[]{PCBlocks.CORAL_CHEST}).build(null)
-   );
+   public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ProbablyChests.MOD_ID);
 
-   public static void init() {
-      BLOCK_ENTITY_TYPES.keySet()
-         .forEach(blockEntityType -> Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, BLOCK_ENTITY_TYPES.get(blockEntityType), blockEntityType));
-   }
-
-   private static <T extends BlockEntity> BlockEntityType<T> register(String name, BlockEntityType<T> type) {
-      BLOCK_ENTITY_TYPES.put(type, new ResourceLocation("probablychests", name));
-      return type;
-   }
+   public static final RegistryObject<BlockEntityType<LushChestBlockEntity>> LUSH_CHEST_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
+      "lush_chest_block_entity", () -> BlockEntityType.Builder.of(LushChestBlockEntity::new, PCBlocks.LUSH_CHEST.get()).build(null)
+   );
+   public static final RegistryObject<BlockEntityType<NormalChestBlockEntity>> NORMAL_CHEST_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
+      "normal_chest_block_entity", () -> BlockEntityType.Builder.of(NormalChestBlockEntity::new, PCBlocks.NORMAL_CHEST.get()).build(null)
+   );
+   public static final RegistryObject<BlockEntityType<AzureChestBlockEntity>> AZURE_CHEST_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
+      "azure_chest_block_entity", () -> BlockEntityType.Builder.of(AzureChestBlockEntity::new, PCBlocks.AZURE_CHEST.get()).build(null)
+   );
+   public static final RegistryObject<BlockEntityType<StoneChestBlockEntity>> STONE_CHEST_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
+      "stone_chest_block_entity", () -> BlockEntityType.Builder.of(StoneChestBlockEntity::new, PCBlocks.STONE_CHEST.get()).build(null)
+   );
+   public static final RegistryObject<BlockEntityType<GoldChestBlockEntity>> GOLD_CHEST_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
+      "gold_chest_block_entity", () -> BlockEntityType.Builder.of(GoldChestBlockEntity::new, PCBlocks.GOLD_CHEST.get()).build(null)
+   );
+   public static final RegistryObject<BlockEntityType<NetherChestBlockEntity>> NETHER_CHEST_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
+      "nether_chest_block_entity", () -> BlockEntityType.Builder.of(NetherChestBlockEntity::new, PCBlocks.NETHER_CHEST.get()).build(null)
+   );
+   public static final RegistryObject<BlockEntityType<ShadowChestBlockEntity>> SHADOW_CHEST_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
+      "shadow_chest_block_entity", () -> BlockEntityType.Builder.of(ShadowChestBlockEntity::new, PCBlocks.SHADOW_CHEST.get()).build(null)
+   );
+   public static final RegistryObject<BlockEntityType<IceChestBlockEntity>> ICE_CHEST_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
+      "ice_chest_block_entity", () -> BlockEntityType.Builder.of(IceChestBlockEntity::new, PCBlocks.ICE_CHEST.get()).build(null)
+   );
+   public static final RegistryObject<BlockEntityType<CoralChestBlockEntity>> CORAL_CHEST_BLOCK_ENTITY = BLOCK_ENTITY_TYPES.register(
+      "coral_chest_block_entity", () -> BlockEntityType.Builder.of(CoralChestBlockEntity::new, PCBlocks.CORAL_CHEST.get()).build(null)
+   );
 }

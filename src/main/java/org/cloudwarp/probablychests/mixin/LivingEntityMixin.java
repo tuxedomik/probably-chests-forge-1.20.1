@@ -14,19 +14,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
-   @Inject(method = "method_16077", at = @At("TAIL"))
-   private void probablychests$dropMimicItems(DamageSource source, boolean causedByPlayer, CallbackInfo ci) {
-      LivingEntity entity = (LivingEntity)this;
+   @Inject(method = "dropCustomDeathLoot", at = @At("TAIL"))
+   private void probablychests$dropMimicItems(DamageSource source, int looting, boolean causedByPlayer, CallbackInfo ci) {
+      LivingEntity entity = (LivingEntity)(Object)this;
       if (!entity.level().isClientSide()) {
          if (entity.level() instanceof ServerLevel world) {
             if (source.getEntity() instanceof Player) {
                if (entity.getType().is(PCTags.MIMIC_MOB_EXTENSION)) {
                   if (entity.getRandom().nextFloat() < 0.175F) {
-                     entity.spawnAtLocation(new ItemStack(PCItems.MIMIC_CORE));
+                     entity.spawnAtLocation(new ItemStack(PCItems.MIMIC_CORE.get()));
                   }
 
                   if (entity.getRandom().nextFloat() < 0.175F) {
-                     entity.spawnAtLocation(new ItemStack(PCItems.MIMIC_KEY_FRAGMENT));
+                     entity.spawnAtLocation(new ItemStack(PCItems.MIMIC_KEY_FRAGMENT.get()));
                   }
                }
             }
